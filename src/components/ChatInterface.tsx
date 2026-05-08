@@ -11,7 +11,7 @@ export default function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hello! I am the AI Recruiter Assistant. I have analyzed the candidate's resume and experience. What would you like to know?",
+      content: "Hello! I am the AI Recruiter Assistant. I have analyzed Roshan Sharma's resume and experience. What would you like to know about his skills or projects?",
     },
   ]);
   const [input, setInput] = useState("");

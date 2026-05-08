@@ -1,23 +1,25 @@
 import { NextResponse } from "next/server";
 
-// This is a mock RAG implementation since no resume or API key was provided.
-// In a real scenario with API keys, we would use Langchain and a vector store (e.g. Chroma, MemoryVectorStore)
 const mockResumeData = [
   {
-    keywords: ["experience", "work", "job", "background"],
-    response: "The candidate has over 5 years of experience in full-stack development, specializing in Next.js, React, and Node.js. They have built scalable web applications and AI-integrated platforms.",
+    keywords: ["name", "who are you", "candidate"],
+    response: "The candidate's name is Roshan Sharma, an analytical B.Tech graduate based in Indore. They have a strong background in Full-Stack Web Development, specifically with React.js, Firebase, and Supabase.",
+  },
+  {
+    keywords: ["experience", "work", "job", "objective", "summary"],
+    response: "Roshan is adept at orchestrating technical delivery by combining traditional engineering with AI-driven workflows (Vibe Coding) and Low-Code automation. They have hands-on experience in AI API integration, building with AI Agents, and a functional understanding of RAG architectures and MCP-based tool integration.",
   },
   {
     keywords: ["skills", "technologies", "tech stack", "languages"],
-    response: "Their core skills include JavaScript, TypeScript, Python, React, Next.js, Tailwind CSS, and vector databases like ChromaDB and Pinecone.",
+    response: "Roshan's skills are divided into three core areas:\n1. Technical Project Management: SDLC, Agile/Scrum, Strategic Planning, Documentation, and Collaboration.\n2. AI & Automation: Vibe Coding (Cursor, Claude), Prompt Engineering, AI API Integration, AI Agents, and RAG/MCP Frameworks.\n3. Core Engineering: React.js, JavaScript (ES6+), HTML5/CSS3, Firebase, Supabase, Git/GitHub, and Vercel/Netlify.",
   },
   {
-    keywords: ["education", "degree", "university", "college"],
-    response: "The candidate holds a Bachelor of Science in Computer Science, where they focused on software engineering and artificial intelligence.",
+    keywords: ["education", "degree", "university", "college", "cgpa"],
+    response: "Roshan holds a B.Tech in Computer Science Engineering from the Indore Institute of Science & Technology, graduating with an 8.01 CGPA.",
   },
   {
-    keywords: ["project", "portfolio", "built", "created"],
-    response: "They have developed several notable projects, including an autonomous AI Agent framework, a real-time multiplayer game interface, and various responsive, high-fidelity web applications with complex CSS architectures.",
+    keywords: ["project", "portfolio", "built", "created", "oracleeye", "bunny", "hackathon"],
+    response: "Roshan has developed impressive projects:\n- OracleEye: An AI-driven prototype social/dating application featuring secure Google Auth and real-time database management using Supabase and React.js.\n- Bunny.AI: A cross-platform voice orchestrator that allows remote desktop automation via a mobile device using an ngrok secure tunnel, integrated with Ollama for local LLM inference.\n- College Level Hackathon: Lead & Runner-up, where they built a high-performance interactive website using Three.js and React.js.",
   },
 ];
 
@@ -32,7 +34,7 @@ export async function POST(req: Request) {
     const lowerMessage = message.toLowerCase();
     
     // Simple keyword matching to simulate vector similarity search
-    let matchedResponse = "I'm sorry, I don't have information about that in the candidate's resume. Could you ask something about their experience, skills, or projects?";
+    let matchedResponse = "I'm sorry, I couldn't find specific information about that in Roshan's resume. You can ask me about his education, skills, projects (like OracleEye or Bunny.AI), or his objective.";
     
     for (const data of mockResumeData) {
       if (data.keywords.some(keyword => lowerMessage.includes(keyword))) {
