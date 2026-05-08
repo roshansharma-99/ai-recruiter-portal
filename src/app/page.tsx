@@ -1,8 +1,10 @@
 import ChatInterface from "@/components/ChatInterface";
+import BackgroundEffects from "@/components/BackgroundEffects";
 
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 md:p-12 lg:p-24 bg-[var(--background)] relative overflow-hidden">
+      <BackgroundEffects />
       {/* Background glowing orb */}
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[var(--color-cyan-neon-dim)] rounded-full blur-[150px] pointer-events-none opacity-30 animate-float"></div>
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-900/20 rounded-full blur-[120px] pointer-events-none opacity-20"></div>
